@@ -38,12 +38,18 @@
   </div>
 
   <main>
-    <p class="jump"><a href="#explainers">Channels</a><a href="#in-development">In development</a></p>
+    <p class="jump"><a href="#explainers">Channels</a><a href="#ai-generated">AI-generated</a><a href="#in-development">In development</a></p>
 
     <section id="explainers" style="padding-top:32px">
       <h2>Channels</h2>
       <p class="muted-note">Explainers, experiments and tutorials.</p>
       <ul class="channels" id="channels"></ul>
+    </section>
+
+    <section id="ai-generated">
+      <h2>AI-generated</h2>
+      <p class="muted-note">Simulation channels whose videos are largely made with generative AI (narration, visuals or code). Listed separately so you know what to expect.</p>
+      <ul class="channels" id="ai-channels"></ul>
     </section>
 
     <section id="in-development">
@@ -73,9 +79,6 @@
     { name: "Primer", handle: "PrimerBlobs",
       avatar: yt("YicJ3lAVdXC5jI7SA7mnX7pPoULN2Gfgh_S4IgDPDPjLaeTx1vWiQeh-reCty2uWuoVK70K5Lg"),
       text: "Animated explainers, best known for little blob creatures that show natural selection and evolution at work." },
-    { name: "ArtiFish", handle: "ArtiFish-RL",
-      avatar: yt("b1xuUlOfJDwhulgffM4_4oy7Yxzy1-aZlH_0IMpz5jNwifq0ICJR82my2QzKj9GCGXQDV3sm6dA"),
-      text: "Experiments in simulated worlds with neural networks, reinforcement learning and genetic algorithms: evolution simulators, swarm intelligence, ant colonies and the prisoner's dilemma." },
     { name: "carykh", handle: "carykh",
       avatar: yt("ytc/AIdro_kTSqc9cibDeQN56QwDTOFqfb8ig4OsfNp8aplI1TqwvE0"),
       text: "Passion projects like evolution simulators and computer-science experiments." },
@@ -97,6 +100,9 @@
     { name: "Dave Ackley", handle: "DaveAckley",
       avatar: yt("ytc/AIdro_m14ZP8juIQj-1PuphYYEmK3e8ZPYidsYbp29-aSLzzXXY"),
       text: "Living computation: the idea that living systems and computing systems are the same thing, and robust, lifelike computers." },
+    { name: "Pip Simulates", handle: "PipSimulates",
+      avatar: yt("FE508bNJYmtw6PsyW8TtsHu7ULOI2CyoqNwDznPKJ3oOQiLfHY4BGTjQp1jARI-6XHssbdH2gg"),
+      text: "Short simulation experiments: trees evolving to grow tall, an ecosystem of hunters and grazers, robots learning to walk, and AI agents inventing a language." },
   ];
 
   // ---- In development: devlog channels (shown in this order) ----
@@ -145,6 +151,16 @@
       text: "An indie game dev who builds a new small game in almost every video." },
   ];
 
+  // Channels made largely with generative AI, shown in their own section.
+  const AI_CHANNELS = [
+    { name: "Sim Terminal", handle: "simterminal",
+      avatar: yt("ZCLcL5qZt2tz69U9DFIq0KBUaXk0ksCx_3HN5njdpWD5cOJYzUKBGNZhml5Od8nKODVklR6YJA"),
+      text: "Long simulation videos where populations live, adapt and evolve over huge timescales: zombie apocalypses where the zombies evolve, and billions of years of evolution on a planet." },
+    { name: "ArtiFish", handle: "ArtiFish-RL",
+      avatar: yt("b1xuUlOfJDwhulgffM4_4oy7Yxzy1-aZlH_0IMpz5jNwifq0ICJR82my2QzKj9GCGXQDV3sm6dA"),
+      text: "Experiments in simulated worlds with neural networks, reinforcement learning and genetic algorithms: evolution simulators, swarm intelligence, ant colonies and the prisoner's dilemma." },
+  ];
+
   const row = (title, c, extra = "") => `
     <li>
       <a class="avatar" href="https://www.youtube.com/@${c.handle}" target="_blank" rel="noopener">
@@ -159,6 +175,7 @@
     </li>`;
 
   document.getElementById("channels").innerHTML = CHANNELS.map(c => row(c.name, c)).join("");
+  document.getElementById("ai-channels").innerHTML = AI_CHANNELS.map(c => row(c.name, c)).join("");
   document.getElementById("devlogs").innerHTML = DEVLOGS.map(d => row(d.project, d,
     d.store ? `<p class="handle" style="margin-top:6px"><a href="${d.store[1]}" target="_blank" rel="noopener">${d.store[0]} →</a></p>` : "")).join("");
 </script>
